@@ -1,0 +1,62 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.hero-bg {
+    background: linear-gradient(rgba(255,255,255,0.4), rgba(255,255,255,0.4)),
+                url('https://images.unsplash.com/photo-1535141123063-3bb466311335?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.unique-cake-section {
+    background-color: #f5f5f5;
+    position: relative;
+    overflow: hidden;
+}
+
+.unique-cake-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: #e91e63;
+    clip-path: polygon(20% 0%, 100% 0, 100% 100%, 0% 100%);
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .unique-cake-section::before {
+        display: none;
+    }
+}
+
+.card-shadow {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-shadow:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.modal {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+@keyframes bounceCustom {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+.animate-cake {
+    animation: bounceCustom 6s infinite ease-in-out;
+}

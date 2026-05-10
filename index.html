@@ -1,0 +1,575 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munara - Уникальные торты и выпечка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-white text-gray-800">
+    <div id="toast"
+        class="fixed bottom-10 right-10 z-[100] bg-gray-900 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500">
+        Товар добавлен в корзину!
+    </div>
+
+    <div id="orderModal" class="modal fixed inset-0 z-[60] invisible opacity-0 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full relative z-10 shadow-2xl">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 text-gray-400 hover:text-black text-2xl">&times;</button>
+            <h3 class="serif text-2xl text-pink-700 mb-2">Оформление заказа</h3>
+            <p id="modalItemName" class="font-bold text-gray-800 mb-6"></p>
+            <div class="space-y-4">
+                <input type="text" id="order-name" placeholder="Ваше имя"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <input type="tel" id="order-phone" placeholder="Ваш телефон"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button onclick="submitOrder()"
+                    class="w-full bg-pink-600 text-white py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-pink-700 transition shadow-lg">Заказать</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-pink-600 flex items-center">
+                        <svg class="w-8 h-8 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path
+                                d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z">
+                            </path>
+                        </svg>
+                        Munara
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-10 font-medium uppercase text-xs tracking-widest text-gray-500">
+                    <a href="#about" class="hover:text-pink-600 transition">О нас</a>
+                    <a href="#products" class="hover:text-pink-600 transition">Продукция</a>
+                    <a href="#custom" class="hover:text-pink-600 transition">Заказать торт</a>
+                </div>
+                <div>
+                    <button onclick="scrollToSection('products')"
+                        class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition">Меню</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center pt-20 hero-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid md:grid-cols-2 gap-8 items-center">
+            <div class="z-10">
+                <h1 class="serif text-7xl md:text-8xl text-pink-700 leading-tight mb-6">Munara</h1>
+                <p class="text-gray-600 text-lg md:text-xl max-w-md mb-10 leading-relaxed">
+                    Почувствуйте вкус настоящего качества в каждом кусочке. Мы создаем десерты, которые делают моменты
+                    незабываемыми.
+                </p>
+                <button onclick="scrollToSection('products')"
+                    class="border-2 border-pink-700 text-pink-700 px-8 py-4 rounded-full font-bold uppercase text-sm tracking-widest hover:bg-pink-700 hover:text-white transition-all shadow-lg">
+                    Заказать сейчас
+                </button>
+            </div>
+            <div class="relative hidden md:block">
+                <div class="relative z-10 rounded-3xl overflow-hidden shadow-2xl rotate-3 scale-110">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=1000&auto=format&fit=crop"
+                        alt="Торт с малиной" class="w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 relative">
+                    <div class="relative z-10 rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1000&auto=format&fit=crop"
+                            alt="Процесс приготовления" class="w-full h-[500px] object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-pink-50 rounded-full -z-10"></div>
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-pink-600 font-bold uppercase tracking-widest text-sm mb-4">Наше наследие</h4>
+                    <h2 class="serif text-5xl text-gray-900 mb-8 leading-tight">Искусство создания идеального вкуса</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        История Munara началась с любви к домашней выпечке и желания делиться радостью через сладости.
+                        Каждое наше изделие сочетает традиционные рецепты и современное мастерство.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <span class="block text-3xl font-bold text-pink-600 mb-1">100%</span>
+                            <span class="text-sm text-gray-400 uppercase tracking-wider">Натурально</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-pink-600 mb-1">10+</span>
+                            <span class="text-sm text-gray-400 uppercase tracking-wider">Лет опыта</span>
+                        </div>
+                    </div>
+                    <button onclick="scrollToSection('custom')"
+                        class="bg-gray-900 text-white px-8 py-4 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-pink-600 transition shadow-xl">Наша
+                        история</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-24 bg-gray-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="serif text-5xl font-bold text-gray-900">Наше меню</h2>
+                <div class="h-1 w-20 bg-pink-500 mx-auto mt-4"></div>
+                <p class="text-gray-400 mt-6 max-w-lg mx-auto">От классических круассанов до тортов ручной работы и
+                    нежных десертов на каждый день.</p>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Круассан с клубникой')">
+                        <img src="./images/IMG_0182.JPG"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                            alt="Круассан с клубникой">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight mb-1">Круассан с клубникой</h3>
+                            <p class="text-pink-600 font-bold text-xl">$3.00</p>
+                        </div>
+                        <button onclick="openModal('Круассан с клубникой')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 hover:text-white transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Круассан с кремом')">
+                        <img src="./images/IMG_0183.JPG"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                            alt="Круассан с кремом">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight mb-1">Круассан с кремом</h3>
+                            <p class="text-pink-600 font-bold text-xl">$11.00</p>
+                        </div>
+                        <button onclick="openModal('Круассан с кремом')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 hover:text-white transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Шоколадный макарон')">
+                        <img src="./images/IMG_0184.JPG"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                            alt="Шоколадный макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight mb-1">Шоколадный макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$7.00</p>
+                        </div>
+                        <button onclick="openModal('Шоколадный макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 hover:text-white transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Малиновый макарон')">
+                        <img src="./images/IMG_0185.JPG"
+                            class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                            alt="Малиновый макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight mb-1">Малиновый макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$6.00</p>
+                        </div>
+                        <button onclick="openModal('Малиновый макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 hover:text-white transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Фисташковый макарон')">
+                        <img src="./images/IMG_0186.JPG" class="w-full h-full object-cover" alt="Фисташковый макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Фисташковый макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$2.50</p>
+                        </div>
+                        <button onclick="openModal('Фисташковый макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Лимонный макарон')">
+                        <img src="./images/IMG_0187.JPG" class="w-full h-full object-cover" alt="Лимонный макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Лимонный макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$15.00</p>
+                        </div>
+                        <button onclick="openModal('Лимонный макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Макарон маракуйя')">
+                        <img src="./images/IMG_0188.JPG" class="w-full h-full object-cover" alt="Макарон маракуйя">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Макарон маракуйя</h3>
+                            <p class="text-pink-600 font-bold text-xl">$8.00</p>
+                        </div>
+                        <button onclick="openModal('Макарон маракуйя')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Лавандовый макарон')">
+                        <img src="./images/IMG_0189.JPG" class="w-full h-full object-cover" alt="Лавандовый макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Лавандовый макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$5.50</p>
+                        </div>
+                        <button onclick="openModal('Лавандовый макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Кофейный макарон')">
+                        <img src="./images/IMG_0190.JPG" class="w-full h-full object-cover" alt="Кофейный макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Кофейный макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$6.50</p>
+                        </div>
+                        <button onclick="openModal('Кофейный макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Черничный макарон')">
+                        <img src="./images/IMG_0191.JPG" class="w-full h-full object-cover" alt="Черничный макарон">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Черничный макарон</h3>
+                            <p class="text-pink-600 font-bold text-xl">$4.00</p>
+                        </div>
+                        <button onclick="openModal('Черничный макарон')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Клубничный мини-торт')">
+                        <img src="./images/IMG_9378.JPG" class="w-full h-full object-cover" alt="Клубничный мини-торт">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Клубничный мини-торт</h3>
+                            <p class="text-pink-600 font-bold text-xl">$2.00</p>
+                        </div>
+                        <button onclick="openModal('Клубничный мини-торт')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Ежевичный чизкейк')">
+                        <img src="./images/IMG_9379.JPG" class="w-full h-full object-cover" alt="Ежевичный чизкейк">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Ежевичный чизкейк</h3>
+                            <p class="text-pink-600 font-bold text-xl">$1.80</p>
+                        </div>
+                        <button onclick="openModal('Ежевичный чизкейк')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Чизкейк с ягодами')">
+                        <img src="./images/IMG_9380.JPG" class="w-full h-full object-cover" alt="Чизкейк с ягодами">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Чизкейк с ягодами</h3>
+                            <p class="text-pink-600 font-bold text-xl">$3.50</p>
+                        </div>
+                        <button onclick="openModal('Чизкейк с ягодами')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Вафли с ягодами')">
+                        <img src="./images/IMG_9381.JPG" class="w-full h-full object-cover" alt="Вафли с ягодами">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Вафли с ягодами</h3>
+                            <p class="text-pink-600 font-bold text-xl">$4.50</p>
+                        </div>
+                        <button onclick="openModal('Вафли с ягодами')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+
+                <div class="card-shadow rounded-[32px] p-5 bg-white flex flex-col h-full">
+                    <div class="aspect-square rounded-2xl overflow-hidden mb-6 group cursor-pointer"
+                        onclick="openModal('Малиновый круассан')">
+                        <img src="./images/IMG_9382.JPG" class="w-full h-full object-cover" alt="Малиновый круассан">
+                    </div>
+                    <div class="flex justify-between items-end mt-auto">
+                        <div>
+                            <h3 class="font-bold text-lg">Малиновый круассан</h3>
+                            <p class="text-pink-600 font-bold text-xl">$3.20</p>
+                        </div>
+                        <button onclick="openModal('Малиновый круассан')"
+                            class="p-4 bg-pink-50 text-pink-600 rounded-2xl hover:bg-pink-600 transition shadow-sm"><svg
+                                class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="custom" class="unique-cake-section py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row relative z-10">
+            <div class="md:w-3/5 py-10">
+                <h2 class="text-gray-400 text-4xl md:text-5xl font-light leading-tight uppercase tracking-wide mb-2">
+                    Нужен свой</h2>
+                <h2 class="text-gray-800 text-5xl md:text-6xl font-bold leading-tight uppercase tracking-tighter mb-8">
+                    Уникальный торт?</h2>
+                <p class="text-2xl text-gray-500 mb-2 uppercase tracking-widest font-light">Звоните: <a
+                        href="tel:+0550819360" class="text-pink-600 font-normal hover:underline">0 (504) 300 706</a></p>
+
+                <div class="flex items-center my-8 space-x-4">
+                    <div class="h-[1px] w-12 bg-gray-300"></div>
+                    <span class="italic text-gray-400">или</span>
+                    <div class="h-[1px] w-12 bg-gray-300"></div>
+                </div>
+
+                <div class="max-w-sm">
+                    <p class="text-gray-400 italic mb-6">Оставьте свои контакты, и мы перезвоним вам в течение 15 минут.
+                    </p>
+                    <form id="callback-form" class="space-y-4">
+                        <input id="form-phone" type="text" placeholder="Номер телефона 0 (___) __-__-__"
+                            class="w-full px-4 py-3 bg-white border border-gray-100 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <input id="form-name" type="text" placeholder="Ваше имя"
+                            class="w-full px-4 py-3 bg-white border border-gray-100 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <button type="button" onclick="showSuccess()"
+                            class="w-full bg-[#e91e63] text-white py-4 font-bold uppercase tracking-widest hover:bg-pink-700 transition rounded-xl shadow-lg">
+                            Отправить данные
+                        </button>
+                    </form>
+                    <div id="success-msg"
+                        class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center font-medium shadow-sm border border-green-200">
+                        Спасибо! Мы скоро свяжемся с вами.
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-2/5 flex justify-center items-center relative py-12 md:py-0">
+                <img src="./images//pngtree-creme-cake-isolated-on-white-transparent-background-png-image_17626448.png"
+                    alt="Уникальный торт"
+                    class="w-full max-w-sm h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.2)] relative z-10 animate-cake">
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+            <div>
+                <div class="text-2xl font-bold text-pink-500 mb-8 uppercase tracking-tighter">Munara</div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                    Мы верим, что сладости должны быть не только вкусными, но и полезными. Используем лучшие фермерские
+                    продукты.
+                </p>
+                <div class="flex space-x-6">
+                    <!-- Instagram -->
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Перейти в Instagram"
+                        class="group relative w-12 h-12 bg-gray-900 rounded-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:shadow-[0_10px_20px_rgba(214,36,159,0.3)] hover-instagram">
+                        <svg class="w-6 h-6 text-white transition-transform duration-500 group-hover:rotate-6"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+
+                    <!-- Facebook -->
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Перейти в Facebook"
+                        class="group w-12 h-12 bg-gray-900 rounded-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-[#1877F2] hover:shadow-[0_10px_20px_rgba(24,119,242,0.3)]">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Перейти в Telegram"
+                        class="group w-12 h-12 bg-gray-900 rounded-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-[#26A5E4] hover:shadow-[0_10px_20px_rgba(38,165,228,0.3)]">
+                        <svg class="w-6 h-6 text-white pr-0.5" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M11.944 0C5.344 0 0 5.344 0 11.944c0 6.6 5.344 11.944 11.944 11.944 6.6 0 11.944-5.344 11.944-11.944C23.888 5.344 18.544 0 11.944 0zm5.834 8.083l-1.95 9.19c-.146.66-.54.814-1.083.51l-2.964-2.185-1.43 1.376c-.158.158-.29.29-.595.29l.21-2.99 5.443-4.918c.237-.21-.051-.327-.367-.118l-6.726 4.237-2.9-.906c-.63-.197-.644-.63.13-.93l11.34-4.37c.526-.197.986.12.802.914z" />
+                        </svg>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp"
+                        class="group w-12 h-12 bg-gray-900 rounded-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-[#25D366] hover:shadow-[0_10px_20px_rgba(37,211,102,0.3)]">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.445 0 .062 5.388.058 11.991c0 2.112.551 4.171 1.597 5.978L0 24l6.145-1.612a11.801 11.801 0 005.897 1.57h.005c6.604 0 11.988-5.388 11.992-11.991a11.75 11.75 0 00-3.51-8.472z" />
+                        </svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Смотреть на YouTube"
+                        class="group w-12 h-12 bg-gray-900 rounded-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-[#FF0000] hover:shadow-[0_10px_20px_rgba(255,0,0,0.3)]">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-8 text-pink-500">Навигация</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Главная</a></li>
+                    <li><a href="#about" class="hover:text-white transition">О студии</a></li>
+                    <li><a href="#products" class="hover:text-white transition">Магазин</a></li>
+                    <li><a href="#custom" class="hover:text-white transition">Заказ торта</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-8 text-pink-500">Контакты</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li>Бишкек, ул. Разаков 51</li>
+                    <li><a href="tel:+0550819360" class="hover:text-white transition">0 (504) 300 706</a></li>
+                    <li>Munara@gmail.com</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold uppercase tracking-widest mb-8 text-pink-500">Режим работы</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>Пн - Пт:</span> <span>08:00 -
+                            20:00</span></li>
+                    <li class="flex justify-between border-b border-gray-800 pb-2"><span>Сб:</span> <span>09:00 -
+                            21:00</span></li>
+                    <li class="flex justify-between pb-2 text-pink-400"><span>Вс:</span> <span>Выходной</span></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
+            <p>&copy; 2026 Munara. Все права защищены.</p>
+            <div class="mt-4 md:mt-0 space-x-4">
+                <a href="#" class="hover:text-gray-300 transition">Политика конфиденциальности</a>
+                <a href="#" class="hover:text-gray-300 transition">Условия использования</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
